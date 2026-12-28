@@ -1,0 +1,13 @@
+node_modules/
+dist/
+out/
+.npm-cache/
+.test-ext/
+.test-user/
+*.vsix
+.env
+.env.*
+*.log
+*.tsbuildinfo
+.DS_Store
+.npmrc

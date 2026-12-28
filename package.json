@@ -1,0 +1,336 @@
+{
+  "name": "code-server-bridge",
+  "displayName": "%extension.displayName%",
+  "description": "%extension.description%",
+  "version": "0.2.1",
+  "publisher": "hcz1017",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "code-server",
+    "remote",
+    "port forwarding",
+    "vscode-remote"
+  ],
+  "main": "./dist/extension.js",
+  "extensionKind": [
+    "ui"
+  ],
+  "enabledApiProposals": [
+    "resolvers"
+  ],
+  "activationEvents": [
+    "onResolveRemoteAuthority:code-server",
+    "onView:codeServerServers",
+    "onView:codeServerPorts",
+    "onCommand:codeServer.addProfile",
+    "onCommand:codeServer.connect",
+    "onCommand:codeServer.forwardPort",
+    "onCommand:codeServer.enableProposedApi",
+    "onCommand:codeServer.editProfile"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codeServer",
+          "title": "%viewContainer.title%",
+          "icon": "media/server.svg"
+        }
+      ]
+    },
+    "views": {
+      "codeServer": [
+        {
+          "id": "codeServerServers",
+          "name": "%view.servers.name%"
+        },
+        {
+          "id": "codeServerPorts",
+          "name": "%view.ports.name%"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "codeServer.addProfile",
+        "title": "%command.addProfile.title%",
+        "category": "%category%",
+        "icon": "$(add)"
+      },
+      {
+        "command": "codeServer.editProfile",
+        "title": "%command.editProfile.title%",
+        "category": "%category%",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "codeServer.enableProposedApi",
+        "title": "%command.enableProposedApi.title%",
+        "category": "%category%"
+      },
+      {
+        "command": "codeServer.removeProfile",
+        "title": "%command.removeProfile.title%",
+        "category": "%category%",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "codeServer.login",
+        "title": "%command.login.title%",
+        "category": "%category%"
+      },
+      {
+        "command": "codeServer.connect",
+        "title": "%command.connect.title%",
+        "category": "%category%",
+        "icon": "$(remote-explorer)"
+      },
+      {
+        "command": "codeServer.openFolder",
+        "title": "%command.openFolder.title%",
+        "category": "%category%"
+      },
+      {
+        "command": "codeServer.forwardPort",
+        "title": "%command.forwardPort.title%",
+        "category": "%category%",
+        "icon": "$(plug)"
+      },
+      {
+        "command": "codeServer.removeForward",
+        "title": "%command.removeForward.title%",
+        "category": "%category%"
+      },
+      {
+        "command": "codeServer.openForward",
+        "title": "%command.openForward.title%",
+        "category": "%category%"
+      },
+      {
+        "command": "codeServer.copyForwardUrl",
+        "title": "%command.copyForwardUrl.title%",
+        "category": "%category%"
+      },
+      {
+        "command": "codeServer.checkCompatibility",
+        "title": "%command.checkCompatibility.title%",
+        "category": "%category%"
+      },
+      {
+        "command": "codeServer.configureProposedApi",
+        "title": "%command.configureProposedApi.title%",
+        "category": "%category%"
+      },
+      {
+        "command": "codeServer.showLog",
+        "title": "%command.showLog.title%",
+        "category": "%category%"
+      },
+      {
+        "command": "codeServer.refresh",
+        "title": "%command.refresh.title%",
+        "category": "%category%",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "codeServer.addProfile",
+          "when": "view == codeServerServers",
+          "group": "navigation@1"
+        },
+        {
+          "command": "codeServer.forwardPort",
+          "when": "view == codeServerPorts",
+          "group": "navigation@1"
+        },
+        {
+          "command": "codeServer.refresh",
+          "when": "view == codeServerServers || view == codeServerPorts",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "codeServer.editProfile",
+          "when": "view == codeServerServers && viewItem == codeServerProfile",
+          "group": "inline@1"
+        },
+        {
+          "command": "codeServer.removeProfile",
+          "when": "view == codeServerServers && viewItem == codeServerProfile",
+          "group": "inline@3"
+        },
+        {
+          "command": "codeServer.openForward",
+          "when": "view == codeServerPorts && viewItem == codeServerForward",
+          "group": "inline@0"
+        },
+        {
+          "command": "codeServer.copyForwardUrl",
+          "when": "view == codeServerPorts && viewItem == codeServerForward",
+          "group": "inline@1"
+        },
+        {
+          "command": "codeServer.removeForward",
+          "when": "view == codeServerPorts && viewItem == codeServerForward",
+          "group": "inline@2"
+        },
+        {
+          "command": "codeServer.connect",
+          "when": "view == codeServerServers && viewItem == codeServerProfile",
+          "group": "1_connect@1"
+        },
+        {
+          "command": "codeServer.openFolder",
+          "when": "view == codeServerServers && viewItem == codeServerProfile",
+          "group": "1_connect@2"
+        },
+        {
+          "command": "codeServer.login",
+          "when": "view == codeServerServers && viewItem == codeServerProfile",
+          "group": "2_account"
+        },
+        {
+          "command": "codeServer.removeProfile",
+          "when": "view == codeServerServers && viewItem == codeServerProfile",
+          "group": "9_danger"
+        },
+        {
+          "command": "codeServer.editProfile",
+          "when": "view == codeServerServers && viewItem == codeServerProfile",
+          "group": "1_connect@0"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "codeServer.removeForward",
+          "when": "false"
+        },
+        {
+          "command": "codeServer.openForward",
+          "when": "false"
+        },
+        {
+          "command": "codeServer.copyForwardUrl",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "%config.title%",
+      "properties": {
+        "codeServer.profiles": {
+          "type": "array",
+          "default": [],
+          "description": "%config.codeServer.profiles.description%",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "url"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "description": "%config.codeServer.profiles.url.description%"
+              },
+              "basePath": {
+                "type": "string",
+                "description": "%config.codeServer.profiles.basePath.description%"
+              },
+              "verifyTls": {
+                "type": "boolean",
+                "default": true
+              },
+              "defaultPath": {
+                "type": "string",
+                "default": "/home/coder"
+              },
+              "compatMode": {
+                "type": "boolean",
+                "default": false,
+                "description": "%config.codeServer.profiles.compatMode.description%"
+              },
+              "compatModeConfirmed": {
+                "type": "boolean",
+                "default": false,
+                "description": "%config.codeServer.profiles.compatModeConfirmed.description%"
+              }
+            }
+          }
+        },
+        "codeServer.versionPolicy": {
+          "type": "string",
+          "enum": [
+            "strict",
+            "ask",
+            "compat"
+          ],
+          "enumDescriptions": [
+            "Refuse to connect when the client and server commits differ.",
+            "Ask once per server whether to try compatibility mode.",
+            "Always try compatibility mode when commits differ."
+          ],
+          "default": "ask",
+          "description": "%config.codeServer.versionPolicy.description%"
+        },
+        "codeServer.connectTimeout": {
+          "type": "number",
+          "default": 15000,
+          "description": "%config.codeServer.connectTimeout.description%"
+        },
+        "codeServer.portForward.autoStart": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.codeServer.portForward.autoStart.description%"
+        },
+        "codeServer.logLevel": {
+          "type": "string",
+          "enum": [
+            "debug",
+            "info",
+            "warn",
+            "error"
+          ],
+          "default": "info",
+          "description": "%config.codeServer.logLevel.description%"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc --noEmit && node esbuild.mjs",
+    "package": "npm run compile && vsce package --no-dependencies --allow-missing-repository",
+    "test": "tsx --test test/*.test.ts",
+    "test:compile": "tsc --noEmit",
+    "watch": "node esbuild.mjs --watch"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "@types/vscode": "^1.90.0",
+    "@types/ws": "^8.18.2",
+    "@vscode/vsce": "^3.2.0",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  },
+  "dependencies": {
+    "ws": "^8.23.0"
+  },
+  "author": "hcz1017"
+}
