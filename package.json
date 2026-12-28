@@ -4,7 +4,7 @@
   "description": "%extension.description%",
   "version": "0.2.1",
   "publisher": "hcz1017",
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "engines": {
     "vscode": "^1.90.0"
   },
@@ -332,5 +332,13 @@
   "dependencies": {
     "ws": "^8.23.0"
   },
-  "author": "hcz1017"
+  "author": "hcz1017",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hcz1017/code-server-bridge.git"
+  },
+  "homepage": "https://github.com/hcz1017/code-server-bridge#readme",
+  "bugs": {
+    "url": "https://github.com/hcz1017/code-server-bridge/issues"
+  }
 }

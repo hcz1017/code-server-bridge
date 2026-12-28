@@ -84,7 +84,7 @@ OSS 构建通常没有微软的 `vsda` 签名模块。所以桌面客户端直�
 
 - **建议开源**：这个桥接会接触登录 Cookie、remote 协议和本机 vsda，用户需要
   可审计；code-server 用户也确实缺一个桌面客户端方案。
-- 用 MIT 发布自己的代码，**不要打包 vsda**，只做可选加载。
+- 用 AGPL-3.0-only 发布自己的代码，**不要打包 vsda**，只做可选加载。
 - 不要发布到 Microsoft Marketplace；用 GitHub Releases + VSIX 分发。
 - 明确声明“非 Microsoft/Coder 官方项目，使用未公开协议，版本升级可能失效”。
 - 维护一份 code-server ↔ VS Code 版本矩阵和 mock 协议测试，否则 issue 会很多。

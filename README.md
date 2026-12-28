@@ -1,5 +1,7 @@
 # Code Server Bridge
 
+**English** | [简体中文](README.zh-CN.md)
+
 Use your **desktop VS Code** with a remote **code-server** instance, and forward remote ports to `localhost`.
 
 This extension does **not** use SSH and does **not** use a Microsoft tunnel. It connects to the VS Code server that is already running inside code-server, using code-server's own authenticated WebSocket endpoint. It also uses code-server's built-in `/proxy/<port>/` route for port forwarding.
@@ -157,7 +159,7 @@ not part of the settings. To keep the list machine-local:
 - code-server `--connection-token` is not supported; the bridge expects the
   default no-connection-token setup.
 
-## code-server 内置 Copilot Chat 导致扩展宿主被 SIGKILL
+## Built-in Copilot Chat can SIGKILL the extension host
 
 Some code-server builds ship a built-in `GitHub.copilot-chat` extension whose
 bundle is incomplete. When the desktop VS Code has a GitHub session, the auth
@@ -235,4 +237,4 @@ npm run package
 
 ## License
 
-MIT
+[AGPL-3.0-only](LICENSE)
