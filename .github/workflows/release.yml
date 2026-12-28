@@ -43,7 +43,15 @@ jobs:
         run: npm ci
 
       - name: Set package version
-        run: npm version "${{ steps.version.outputs.version }}" --no-git-tag-version
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          CURRENT="$(node -p "require('./package.json').version")"
+          if [ "$CURRENT" = "$VERSION" ]; then
+            echo "Package version is already $VERSION"
+          else
+            npm version "$VERSION" --no-git-tag-version
+          fi
 
       - name: Typecheck
         run: npm run test:compile
