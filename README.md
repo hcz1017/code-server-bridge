@@ -206,6 +206,16 @@ The management connection carries the remote filesystem and terminal. Workspace 
 - **`/proxy` returns 403**: code-server was started with `--disable-proxy`.
 - **WebSocket fails behind a reverse proxy**: enable Upgrade/Connection forwarding in the proxy.
 
+## Release workflow
+
+GitHub Actions provides two workflows:
+
+- **CI** runs typecheck, tests, and packaging on pushes and pull requests.
+- **Build and Release** is manual. In Actions, run **Build and Release** with a
+  version such as `0.2.1` (or `v0.2.1`). It sets the package version, runs the
+  tests, builds the VSIX, uploads it as a workflow artifact, and creates or
+  updates the matching GitHub Release (`v<version>`).
+
 ## Build
 
 ```bash
