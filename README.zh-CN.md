@@ -2,11 +2,14 @@
 
 [English](README.md) | **简体中文**
 
+<img width="1932" height="896" alt="image" src="https://github.com/user-attachments/assets/d88a65a2-4cdf-415c-8594-73a641779879" />
+
+
 用**桌面版 VS Code** 连接远程 **code-server** 实例，并把远端端口转发到本地。
 
 本扩展**不使用 SSH**，也**不使用 Microsoft tunnel**。它连接到 code-server 内部已经运行的 VS Code Server，使用 code-server 自己的认证 WebSocket 端点；端口转发也复用 code-server 内置的 `/proxy/<port>/` 路由。
 
-> **非官方项目。** 本项目与 Microsoft、Coder 均无关联，也未获得其认可。它使用 VS Code 的私有 remote-agent 协议和需要显式开启的 proposed API；版本升级可能导致它失效。专有的 `vsda` 模块从用户本机已安装的 VS Code 中加载，本项目不会重新分发该模块。
+> **非官方项目。** 本项目与 Microsoft、Coder 均无关联，也未获得其认可。它使用 VS Code 的私有 remote-agent 协议和需要显式开启的 proposed API；版本升级可能导致它失效。专有的 `vsda` 模块从用户本机已安装的 VS Code 中加载，本项目不会重新分发该模块。 
 
 > 当前状态：早期预览版。code-server 会在 `product.json` 中嵌入自己的 git commit，因此和任何官方 VS Code 客户端的 commit 都不一致。桥接会改写握手里的这个字段；当 code-server 没有 signer 时，还会用本机 VS Code 的 `vsda` 模块为服务端 challenge 签名。两者都跟随上游版本，跨版本支持只能尽力而为。
 
