@@ -2,6 +2,9 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
+<img width="1932" height="896" alt="image" src="https://github.com/user-attachments/assets/db035d19-8dc8-40cf-a06d-89aa80f983b2" />
+
+
 Use your **desktop VS Code** with a remote **code-server** instance, and forward remote ports to `localhost`.
 
 This extension does **not** use SSH and does **not** use a Microsoft tunnel. It connects to the VS Code server that is already running inside code-server, using code-server's own authenticated WebSocket endpoint. It also uses code-server's built-in `/proxy/<port>/` route for port forwarding.
